@@ -10,6 +10,11 @@
   <!-- Row 1: Full-width title -->
   <header class="row-title">
     <h1>Padel Score Keeper</h1>
+    <label class="sound-toggle" for="sound-checkbox" aria-label="Toggle sound on or off">
+      <span class="sound-toggle-icon" aria-hidden="true">🔊</span>
+      <input type="checkbox" id="sound-checkbox" checked aria-checked="true">
+      <span class="sound-toggle-slider"></span>
+    </label>
   </header>
 
   <div id="match-winner" class="match-winner" aria-live="polite" hidden>
@@ -31,7 +36,7 @@
   <section class="row-teams">
     <div class="team-column" id="team-1">
       <label for="team-1-name">Team 1</label>
-      <input type="text" id="team-1-name" value="Team 1" maxlength="30" placeholder="Add team name" aria-label="Team 1 name">
+      <input type="text" id="team-1-name" value="" maxlength="30" placeholder="Add team name" aria-label="Team 1 name">
       <div class="game-score">
         <span id="team-1-game-score">0</span>
       </div>
@@ -39,7 +44,7 @@
     </div>
     <div class="team-column" id="team-2">
       <label for="team-2-name">Team 2</label>
-      <input type="text" id="team-2-name" value="Team 2" maxlength="30" placeholder="Add team name" aria-label="Team 2 name">
+      <input type="text" id="team-2-name" value="" maxlength="30" placeholder="Add team name" aria-label="Team 2 name">
       <div class="game-score">
         <span id="team-2-game-score">0</span>
       </div>

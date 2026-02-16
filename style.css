@@ -37,6 +37,10 @@ body {
   padding: 1.5rem 1rem 0.5rem;
   text-align: center;
   background: #232323;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .row-title h1 {
@@ -46,6 +50,66 @@ body {
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #FFFFFF;
+}
+
+/* Sound toggle – top right */
+.sound-toggle {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-family: var(--font-sf);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  user-select: none;
+}
+
+.sound-toggle-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.sound-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.sound-toggle-slider {
+  width: 40px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+  transition: background var(--transition);
+}
+
+.sound-toggle-slider::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0 2px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  transition: transform var(--transition);
+}
+
+.sound-toggle input:checked + .sound-toggle-slider {
+  background: var(--sage);
+}
+
+.sound-toggle input:checked + .sound-toggle-slider::after {
+  transform: translateX(18px);
+}
+
+.sound-toggle input:not(:checked) + .sound-toggle-slider::after {
+  transform: translateX(0);
 }
 
 /* Match winner banner */
@@ -160,16 +224,17 @@ body {
 
 .team-column input {
   width: 100%;
-  max-width: 200px;
-  padding: 0.6rem 0.75rem;
+  max-width: 260px;
+  padding: 0.85rem 1rem;
   font-family: var(--font-sf);
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 500;
   margin-bottom: 0.75rem;
   background: rgba(255, 255, 255, 0.6);
   border: none;
-  border-radius: 20px;
+  border-radius: 9999px;
   color: var(--text-primary);
+  text-align: center;
 }
 
 .team-column input:focus {
@@ -186,7 +251,7 @@ body {
   font-family: var(--font-sf);
   font-size: clamp(14rem, 40vw, 20rem);
   font-weight: 600;
-  margin: 0.5rem 0 1rem;
+  margin: 0.5rem 0 0.25rem;
   min-height: 2rem;
   color: var(--text-primary);
 }
@@ -258,5 +323,5 @@ body {
 @media (min-width: 600px) {
   .row-teams { min-height: 320px; }
   .team-column { padding: 2rem 1.5rem; }
-  .team-column input { max-width: 240px; }
+  .team-column input { max-width: 300px; }
 }
