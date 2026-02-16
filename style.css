@@ -29,11 +29,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Row 1: Full-width title */
+/* Row 1: Full-width title (padel score header) */
 .row-title {
   width: 100%;
   padding: 1.5rem 1rem;
   text-align: center;
+  background: #232323;
 }
 
 .row-title h1 {
@@ -41,7 +42,7 @@ body {
   font-size: clamp(1.35rem, 5vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: #FFFFFF;
 }
 
 /* Match winner banner */
@@ -64,14 +65,21 @@ body {
   width: 100%;
   padding: 1.5rem 1rem;
   text-align: center;
-  background: rgba(255, 255, 255, 0.25);
+  background: #232323;
+}
+
+.row-set-score h2,
+.row-set-score .set-label,
+.row-set-score .set-score,
+.row-set-score .tiebreak-display,
+.row-set-score .sets-history {
+  color: #FFFFFF;
 }
 
 .row-set-score h2 {
   margin: 0 0 0.35rem;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-secondary);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -80,14 +88,12 @@ body {
   margin: 0.2rem 0;
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--text-secondary);
 }
 
 .set-score {
   font-size: clamp(1.75rem, 6vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
   margin: 0.25rem 0;
 }
 
@@ -95,7 +101,6 @@ body {
   margin-top: 0.5rem;
   font-weight: 600;
   font-size: 1rem;
-  color: var(--text-primary);
 }
 
 .tiebreak-display[hidden] { display: none; }
@@ -104,7 +109,6 @@ body {
   margin-top: 0.75rem;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--text-secondary);
   min-height: 1.5rem;
 }
 
@@ -128,11 +132,11 @@ body {
 }
 
 .team-column:first-child {
-  background: rgba(155, 193, 188, 0.3);
+  background: #FF2726;
 }
 
 .team-column:last-child {
-  background: rgba(244, 241, 187, 0.35);
+  background: #00A6FF;
 }
 
 .team-column label {
@@ -141,6 +145,7 @@ body {
   font-weight: 600;
   font-size: 0.95rem;
   color: var(--text-secondary);
+  text-transform: uppercase;
 }
 
 .team-column input {
@@ -152,7 +157,7 @@ body {
   margin-bottom: 0.75rem;
   background: rgba(255, 255, 255, 0.6);
   border: none;
-  border-radius: 10px;
+  border-radius: 20px;
   color: var(--text-primary);
 }
 
@@ -167,7 +172,7 @@ body {
 }
 
 .game-score {
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-size: clamp(7rem, 20vw, 10rem);
   font-weight: 700;
   margin: 0.5rem 0 1rem;
   min-height: 2rem;
@@ -175,20 +180,24 @@ body {
 }
 
 .point-btn {
-  padding: 0.75rem 1.5rem;
-  min-height: 44px;
-  font-size: 1rem;
-  font-weight: 500;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
   cursor: pointer;
-  background: #5D576B;
+  background: #FFFFFF;
   border: none;
-  border-radius: 14px;
-  color: #fff;
+  border-radius: 8px;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: background var(--transition), opacity var(--transition), transform var(--transition);
 }
 
 .point-btn:hover {
-  background: #78728a;
+  background: #e8e8e8;
   transform: scale(1.03);
 }
 
