@@ -14,13 +14,15 @@
 }
 
 html {
-  min-height: 100%;
+  height: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
   font-family: var(--font-sf);
   font-weight: 400;
   background: linear-gradient(180deg, #E6EBE0 0%, #F4F1BB 30%, #9BC1BC 70%, #E6EBE0 100%);
@@ -33,6 +35,7 @@ body {
 
 /* Row 1: Full-width title (padel score header) */
 .row-title {
+  flex-shrink: 0;
   width: 100%;
   padding: 1.5rem 1rem 0.5rem;
   text-align: center;
@@ -114,6 +117,7 @@ body {
 
 /* Match winner banner */
 .match-winner {
+  flex-shrink: 0;
   width: 100%;
   text-align: center;
   padding: 1rem 1rem;
@@ -130,6 +134,7 @@ body {
 
 /* Row 2: Full-width set score */
 .row-set-score {
+  flex-shrink: 0;
   width: 100%;
   padding: 0.5rem 1rem 1.5rem;
   text-align: center;
@@ -185,14 +190,15 @@ body {
   min-height: 1.5rem;
 }
 
-/* Row 3: Two columns – Team 1 | Team 2 (taller row) */
+/* Row 3: Two columns – Team 1 | Team 2 (fills remaining space, shrinks so reset stays in view) */
 .row-teams {
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 280px;
   gap: 0;
+  overflow: hidden;
 }
 
 .team-column {
@@ -200,8 +206,9 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 1rem;
+  padding: 1rem;
   text-align: center;
+  min-height: 0;
 }
 
 .team-column:first-child {
@@ -249,10 +256,11 @@ body {
 
 .game-score {
   font-family: var(--font-sf);
-  font-size: clamp(14rem, 40vw, 20rem);
+  font-size: clamp(6rem, 25vmin, 20rem);
   font-weight: 600;
-  margin: 0.5rem 0 0.25rem;
-  min-height: 2rem;
+  margin: 0.25rem 0;
+  min-height: 0;
+  line-height: 1;
   color: var(--text-primary);
 }
 
@@ -289,10 +297,11 @@ body {
   transform: none;
 }
 
-/* Row 4: Full-width reset button – light bar, dark button */
+/* Row 4: Full-width reset – always on screen at bottom of viewport */
 .row-actions {
+  flex-shrink: 0;
   width: 100%;
-  padding: 1.5rem 1rem;
+  padding: 1rem 1rem;
   text-align: center;
   background: #F4F1BB;
 }
@@ -321,7 +330,6 @@ body {
 }
 
 @media (min-width: 600px) {
-  .row-teams { min-height: 320px; }
-  .team-column { padding: 2rem 1.5rem; }
+  .team-column { padding: 1.5rem; }
   .team-column input { max-width: 300px; }
 }
