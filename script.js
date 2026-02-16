@@ -303,14 +303,11 @@ function setupListeners() {
   }
 
   // Point buttons: add one point to the selected team
-  const main = document.querySelector('main');
-  if (main) {
-    main.addEventListener('click', (e) => {
-      const id = e.target && e.target.id;
-      if (id === 'team-1-point') incrementTeamA();
-      else if (id === 'team-2-point') incrementTeamB();
-    });
-  }
+  document.body.addEventListener('click', (e) => {
+    const id = e.target && e.target.id;
+    if (id === 'team-1-point') incrementTeamA();
+    else if (id === 'team-2-point') incrementTeamB();
+  });
   if (resetBtn) resetBtn.addEventListener('click', resetMatch);
 }
 
