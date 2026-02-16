@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; }
+header { text-align: center; margin-bottom: 1.5rem; }
+h1 { margin: 0; font-size: 1.5rem; }
+.teams-row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+.team-section { flex: 1; min-width: 120px; text-align: center; }
+.team-section label { display: block; margin-bottom: 0.25rem; font-weight: 600; }
+.team-section input { width: 100%; padding: 0.5rem; font-size: 1rem; margin-bottom: 0.5rem; }
+.game-score { font-size: 1.5rem; font-weight: 700; margin: 0.5rem 0; min-height: 2rem; }
+.point-buttons { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 0.5rem; }
+.point-btn { padding: 0.75rem 1.25rem; font-size: 1rem; cursor: pointer; }
+.scoreboard { text-align: center; min-width: 140px; }
+.scoreboard h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+.set-score { font-size: 1.75rem; font-weight: 700; }
+.set-label { margin: 0.25rem 0; font-size: 0.9rem; color: #555; }
+.tiebreak-display { margin-top: 0.5rem; font-weight: 600; }
+.match-winner { text-align: center; padding: 1rem; margin-bottom: 1rem; font-size: 1.25rem; font-weight: 700; background: #e8f5e9; border-radius: 8px; }
+.actions { text-align: center; margin-top: 1.5rem; }
+.reset-btn { padding: 0.5rem 1rem; font-size: 0.95rem; cursor: pointer; }
+.sets-history { text-align: center; margin-top: 0.5rem; font-size: 0.9rem; color: #555; }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padel Score Keeper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Padel Score Keeper</h1>
+  </header>
+
+  <main>
+    <div id="match-winner" class="match-winner" aria-live="polite" hidden>
+      <p></p>
+    </div>
+
+    <div class="teams-row">
+      <section class="team-section" id="team-1">
+        <label for="team-1-name">Team 1</label>
+        <input type="text" id="team-1-name" value="Team 1" maxlength="30" aria-label="Team 1 name">
+        <div class="game-score">
+          <span id="team-1-game-score">0</span>
+        </div>
+        <div class="point-buttons">
+          <button type="button" id="team-1-point" class="point-btn">+ Point</button>
+        </div>
+      </section>
+
+      <section class="scoreboard">
+        <h2>Set score</h2>
+        <div id="set-score-display" class="set-score">0 - 0</div>
+        <p id="current-set-label" class="set-label">Set 1</p>
+        <div id="tiebreak-display" class="tiebreak-display" hidden>
+          Tiebreak: <span id="team-1-tb">0</span> - <span id="team-2-tb">0</span>
+        </div>
+      </section>
+
+      <section class="team-section" id="team-2">
+        <label for="team-2-name">Team 2</label>
+        <input type="text" id="team-2-name" value="Team 2" maxlength="30" aria-label="Team 2 name">
+        <div class="game-score">
+          <span id="team-2-game-score">0</span>
+        </div>
+        <div class="point-buttons">
+          <button type="button" id="team-2-point" class="point-btn">+ Point</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="sets-history" id="sets-history" aria-label="Sets won">
+      <!-- Filled by JS: e.g. Set 1: 6-4 -->
+    </div>
+
+    <div class="actions">
+      <button type="button" id="reset-btn" class="reset-btn">Reset / New match</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
